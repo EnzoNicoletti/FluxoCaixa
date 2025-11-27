@@ -1,0 +1,51 @@
+﻿@model FluxoCaixa.Models.Conta
+
+@{
+	ViewData["Title"] = "Deletar";
+}
+
+<h1>Deletar</h1>
+
+<h3>Tem certeza de que quer deletar essa conta?</h3>
+<div>
+	<h4>Conta</h4>
+	<hr />
+	<dl class="row">
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.Nome)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.Nome)
+		</dd>
+		<dt class="col-sm-2">
+			Tipo da Conta
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.TipoConta.Tipo)
+		</dd>
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.Valor)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.Valor)
+		</dd>
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.DataValidade)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.DataValidade)
+		</dd>
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.Pago)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.Pago)
+		</dd>
+	</dl>
+
+	<form asp-action="Delete">
+		<input type="hidden" asp-for="ContaId" />
+		<input type="submit" value="Deletar" class="btn btn-danger" /> |
+		<a asp-action="Index">Voltar</a>
+	</form>
+</div>

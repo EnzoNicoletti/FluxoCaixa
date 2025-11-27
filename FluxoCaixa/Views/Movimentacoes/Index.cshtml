@@ -1,0 +1,63 @@
+﻿@model IEnumerable<FluxoCaixa.Models.Movimentacao>
+
+@{
+	ViewData["Title"] = "Movimentações";
+}
+
+<div class="d-flex justify-content-between mb-3">
+	<h1>@ViewData["Title"]</h1>
+	<a asp-action="Create" class="btn btn-outline-secondary btn-lg">Criar Nova</a>
+</div>
+<form asp-action="Filtro" method="get">
+	<select name="contaFinanceiraId" class="form-select">
+		<option value="">Todas as contas financeiras</option>
+		@foreach (var conta in ViewBag.ContasFinanceiras)
+		{
+			<option value="@conta.ContaFinanceiraId">@conta.Nome</option>
+		}
+	</select>
+	<button type="submit" class="btn btn-primary mt-2">Filtrar</button>
+</form>
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.DataMovimentacao)
+			</th>
+			<th>
+				Conta Financeira
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Conta)
+			</th>
+			<th>
+				Usuário
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.DataMovimentacao)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.ContaFinanceira.Nome)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Conta.Nome)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.Usuario.Email)
+				</td>
+				<td>
+					<a asp-action="Edit" asp-route-id="@item.MovimentacaoId" class="btn btn-sm btn-outline-primary">Editar</a> |
+					<a asp-action="Details" asp-route-id="@item.MovimentacaoId" class="btn btn-sm btn-outline-info">Detalhes</a> |
+					<a asp-action="Delete" asp-route-id="@item.MovimentacaoId" class="btn btn-sm btn-outline-danger">Deletar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

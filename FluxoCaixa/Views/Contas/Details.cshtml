@@ -1,0 +1,48 @@
+﻿@model FluxoCaixa.Models.Conta
+
+@{
+	ViewData["Title"] = "Detalhes";
+}
+
+<h1>Detalhes</h1>
+
+<div>
+	<h4>Conta</h4>
+	<hr />
+	<dl class="row">
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.Nome)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.Nome)
+		</dd>
+		<dt class="col-sm-2">
+			Tipo da Conta
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.TipoConta.Tipo)
+		</dd>
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.Valor)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.Valor)
+		</dd>
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.DataValidade)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.DataValidade)
+		</dd>
+		<dt class="col-sm-2">
+			@Html.DisplayNameFor(model => model.Pago)
+		</dt>
+		<dd class="col-sm-10">
+			@Html.DisplayFor(model => model.Pago)
+		</dd>
+	</dl>
+</div>
+<div>
+	<a asp-action="Edit" asp-route-id="@Model?.ContaId">Editar</a> |
+	<a asp-action="Index">Voltar</a>
+</div>

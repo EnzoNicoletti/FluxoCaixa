@@ -1,0 +1,53 @@
+﻿@{
+	ViewData["Title"] = "Início";
+}
+
+<div class="container mt-5">
+    <!-- Introdução -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Bem-vindo ao seu Painel Financeiro</h1>
+        <p class="lead text-muted mt-3">
+            Este painel oferece uma visão geral das suas contas, movimentações e finanças cadastradas no sistema.
+            Acompanhe seus saldos, registre novas contas e controle melhor seu fluxo financeiro.
+        </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="row text-center">
+        <!-- Contas Financeiras -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <i class="bi bi-bank2 display-4 text-primary mb-3"></i>
+                    <h5 class="card-title">Contas Financeiras</h5>
+                    <p class="card-text fs-4 fw-semibold text-dark">@ViewBag.TotalContasFinanceiras</p>
+                    <p class="text-muted">Registradas no sistema</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contas -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <i class="bi bi-receipt display-4 text-success mb-3"></i>
+                    <h5 class="card-title">Contas</h5>
+                    <p class="card-text fs-4 fw-semibold text-dark">@ViewBag.TotalContas</p>
+                    <p class="text-muted">Cadastradas pelo usuário</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movimentações -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <i class="bi bi-arrow-left-right display-4 text-warning mb-3"></i>
+                    <h5 class="card-title">Movimentações</h5>
+                    <p class="card-text fs-4 fw-semibold text-dark">@ViewBag.TotalMovimentacoes</p>
+                    <p class="text-muted">Realizadas até agora</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
